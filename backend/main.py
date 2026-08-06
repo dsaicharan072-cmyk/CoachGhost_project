@@ -1,11 +1,13 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from typing import Optional
 import asyncio
 import json
 import os
+from pathlib import Path
 from dotenv import load_dotenv
 
 from agents.crew import run_scouting_crew
@@ -95,3 +97,10 @@ def list_opponents():
 def delete_history(team_name: str):
     memory.delete_opponent(team_name)
     return {"status": "deleted"}
+
+
+# In production Render builds the Vite app before starting FastAPI. Mounting
+# that build last keeps all API routes above available under the same origin.
+frontend_dist = Path(__file__).resolve().parents[1] / "frontend" / "dist"
+if frontend_dist.exists():
+    app.mount("/", StaticFiles(directory=frontend_dist, html=True), name="frontend")
