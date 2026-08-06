@@ -1,0 +1,70 @@
+{
+  "test opponent": {
+    "team_name": "Test Opponent",
+    "sport": "Football",
+    "sessions": [
+      {
+        "date": "2026-06-06T13:22:11.574004",
+        "video_count": 1
+      }
+    ],
+    "last_scouted": "2026-06-06T13:22:11.574018"
+  },
+  "rcb": {
+    "team_name": "rcb",
+    "sport": "Cricket",
+    "sessions": [
+      {
+        "date": "2026-06-06T13:24:04.599384",
+        "video_count": 1
+      },
+      {
+        "date": "2026-06-06T13:31:54.419649",
+        "video_count": 1
+      },
+      {
+        "date": "2026-06-06T16:38:40.261171",
+        "video_count": 1
+      }
+    ],
+    "last_scouted": "2026-06-06T16:38:40.261182"
+  },
+  "gt": {
+    "team_name": "gt",
+    "sport": "Cricket",
+    "sessions": [
+      {
+        "date": "2026-06-06T13:40:08.534289",
+        "video_count": 1
+      },
+      {
+        "date": "2026-06-06T13:57:46.744786",
+        "video_count": 1
+      },
+      {
+        "date": "2026-06-06T15:56:33.806224",
+        "video_count": 1
+      },
+      {
+        "date": "2026-06-06T16:01:28.439806",
+        "video_count": 1
+      },
+      {
+        "date": "2026-06-06T16:40:41.801810",
+        "video_count": 1
+      }
+    ],
+    "last_scouted": "2026-06-06T16:40:41.801826"
+  },
+  "fc test": {
+    "team_name": "FC Test",
+    "sport": "Football",
+    "sessions": [
+      {
+        "date": "2026-08-03T22:35:36.499439",
+        "video_count": 1
+      }
+    ],
+    "last_scouted": "2026-08-03T22:35:36.499455"
+  }
+}
