@@ -40,8 +40,8 @@ class HistoryRequest(BaseModel):
     team_name: str
 
 
-@app.get("/")
-def root():
+@app.get("/api/health")
+def health():
     return {"status": "CoachGhost is alive", "version": "1.0.0"}
 
 
