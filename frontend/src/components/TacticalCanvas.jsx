@@ -401,7 +401,7 @@ function buildBaseballDiamond(scene, cfg) {
 
 // ─── Main Component ──────────────────────────────────────────────────────────
 
-export default function TacticalCanvas({ sport = 'Football' }) {
+export default function TacticalCanvas({ sport = 'Football', inline = false }) {
   const containerRef = useRef(null)
 
   useEffect(() => {
@@ -542,8 +542,8 @@ export default function TacticalCanvas({ sport = 'Football' }) {
     // ─── Resize ───
     const handleResize = () => {
       if (!containerRef.current) return
-      const w = containerRef.current.clientWidth
-      const h = containerRef.current.clientHeight
+      const w = containerRef.current.clientWidth || window.innerWidth
+      const h = containerRef.current.clientHeight || window.innerHeight
       camera.aspect = w / h
       camera.updateProjectionMatrix()
       renderer.setSize(w, h)
@@ -554,22 +554,37 @@ export default function TacticalCanvas({ sport = 'Football' }) {
       cancelAnimationFrame(rafId)
       window.removeEventListener('mousemove', handleMouseMove)
       window.removeEventListener('resize', handleResize)
+      scene.traverse((obj) => {
+        if (obj.geometry) obj.geometry.dispose()
+        if (obj.material) {
+          if (Array.isArray(obj.material)) obj.material.forEach((m) => m.dispose())
+          else obj.material.dispose()
+        }
+      })
       if (renderer.domElement && renderer.domElement.parentElement) {
         renderer.domElement.parentElement.removeChild(renderer.domElement)
       }
       renderer.dispose()
     }
-  }, [sport])  // Re-run every time sport changes
+  }, [sport, inline])  // Re-run every time sport changes
 
   return (
     <div
       ref={containerRef}
-      style={{
-        position: 'absolute',
-        top: 0,
-        left: 0,
+      data-sport={sport}
+      style={inline ? {
+        position: 'relative',
         width: '100%',
         height: '100%',
+        minHeight: 240,
+        overflow: 'hidden',
+        pointerEvents: 'none',
+      } : {
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        width: '100vw',
+        height: '100vh',
         overflow: 'hidden',
         pointerEvents: 'none',
         zIndex: 0,

@@ -41,6 +41,9 @@ export default function App() {
             <span style={styles.logoBadge}>PRO ANALYTICS v2.5</span>
           </div>
           <div style={styles.headerRight}>
+            <span style={styles.sportPill}>
+              3D Arena: <strong style={{ color: 'var(--accent-cyan)', marginLeft: 4 }}>{selectedSport}</strong>
+            </span>
             <span style={styles.poweredBy}>
               <Sparkles size={12} color="var(--accent-mint)" style={{ marginRight: 6 }} />
               Aurora Core Orchestrator
@@ -49,8 +52,8 @@ export default function App() {
         </div>
       </header>
 
-      <main style={styles.main}>
-        <div style={styles.grid}>
+      <main style={{ ...styles.main, position: 'relative', zIndex: 1 }}>
+        <div style={styles.grid} className="cg-grid">
           {/* Left Panel: Scout Form and AI Stack info */}
           <div style={styles.left}>
             <ScoutForm onSubmit={handleSubmit} isRunning={isRunning} onAbort={abort} onSportChange={setSelectedSport} />
@@ -98,9 +101,23 @@ export default function App() {
               <AgentTimeline agents={agents} />
             )}
 
+            {/* Live 3D Tactical Arena Viewport */}
+            <div style={styles.arenaCard} className="glass-panel">
+              <div style={styles.arenaHeader}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <span style={styles.arenaDot} />
+                  <span style={styles.arenaTitle}>3D TACTICAL FIELD</span>
+                </div>
+                <span style={styles.arenaBadge}>{selectedSport}</span>
+              </div>
+              <div style={styles.arenaViewport}>
+                <TacticalCanvas key={`inline-${selectedSport}`} sport={selectedSport} inline />
+              </div>
+            </div>
+
             {/* Welcome Screen (Idle State) */}
             {status === 'idle' && agents.length === 0 && (
-              <div style={styles.heroContainer} className="glass-panel">
+              <div style={styles.heroContainer} className="glass-panel cg-hero-grid">
                 <div style={styles.heroLeft}>
                   <h1 style={styles.heroTitle}>Unlock Professional Scouting Tactics Instantly</h1>
                   <p style={styles.heroText}>
@@ -170,6 +187,10 @@ export default function App() {
         .markdown-body strong { color: var(--text); font-weight: 600; }
         .markdown-body hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
         @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+        @media (max-width: 960px) {
+          .cg-grid { grid-template-columns: 1fr !important; }
+          .cg-hero-grid { grid-template-columns: 1fr !important; }
+        }
       `}</style>
     </div>
   )
@@ -255,8 +276,15 @@ const styles = {
     marginLeft: 6, 
     whiteSpace: 'nowrap',
   },
-  headerRight: { display: 'flex', alignItems: 'center', gap: 12, flexShrink: 0 },
+  headerRight: { display: 'flex', alignItems: 'center', gap: 12, flexShrink: 0, flexWrap: 'wrap' },
+  sportPill: { display: 'flex', alignItems: 'center', fontSize: 11, color: 'var(--text-muted)', background: 'rgba(0, 242, 254, 0.06)', padding: '5px 12px', borderRadius: 100, border: '1px solid rgba(0, 242, 254, 0.25)' },
   poweredBy: { display: 'flex', alignItems: 'center', fontSize: 11, color: 'var(--text-muted)', background: 'rgba(255,255,255,0.02)', padding: '5px 12px', borderRadius: 100, border: '1px solid var(--border)' },
+  arenaCard: { borderRadius: 20, overflow: 'hidden', border: '1px solid rgba(0, 242, 254, 0.18)', background: 'rgba(7, 11, 19, 0.65)' },
+  arenaHeader: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 20px', borderBottom: '1px solid var(--border)', background: 'rgba(255, 255, 255, 0.02)' },
+  arenaDot: { width: 8, height: 8, borderRadius: '50%', background: 'var(--accent-mint)', boxShadow: '0 0 8px var(--accent-mint)' },
+  arenaTitle: { fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', color: 'var(--text-muted)' },
+  arenaBadge: { fontSize: 11, fontWeight: 700, color: 'var(--accent-cyan)', background: 'rgba(0, 242, 254, 0.1)', padding: '3px 10px', borderRadius: 999, border: '1px solid rgba(0, 242, 254, 0.3)' },
+  arenaViewport: { width: '100%', height: 260, position: 'relative', background: 'radial-gradient(circle at 50% 60%, rgba(0, 242, 254, 0.07), rgba(4, 6, 10, 0.85))' },
   main: { maxWidth: 1280, margin: '0 auto', padding: '40px 24px' },
   grid: { display: 'grid', gridTemplateColumns: '400px 1fr', gap: 32, alignItems: 'start' },
   left: { display: 'flex', flexDirection: 'column', gap: 20 },
