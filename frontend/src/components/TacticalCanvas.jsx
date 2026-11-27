@@ -405,11 +405,17 @@ export default function TacticalCanvas({ sport = 'Football' }) {
   const containerRef = useRef(null)
 
   useEffect(() => {
-    if (!containerRef.current) return
+    const container = containerRef.current
+    if (!container) return
+
+    // Clean any existing canvas before appending a new one to prevent stacking
+    while (container.firstChild) {
+      container.removeChild(container.firstChild)
+    }
 
     const cfg = SPORT_CONFIGS[sport] || SPORT_CONFIGS.Football
-    const width = containerRef.current.clientWidth
-    const height = containerRef.current.clientHeight
+    const width = container.clientWidth || window.innerWidth
+    const height = container.clientHeight || window.innerHeight
 
     // Scene
     const scene = new THREE.Scene()
@@ -423,7 +429,7 @@ export default function TacticalCanvas({ sport = 'Football' }) {
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true })
     renderer.setSize(width, height)
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
-    containerRef.current.appendChild(renderer.domElement)
+    container.appendChild(renderer.domElement)
 
     // Build sport-specific field
     cfg.buildField(scene, cfg)
@@ -548,8 +554,8 @@ export default function TacticalCanvas({ sport = 'Football' }) {
       cancelAnimationFrame(rafId)
       window.removeEventListener('mousemove', handleMouseMove)
       window.removeEventListener('resize', handleResize)
-      if (containerRef.current && renderer.domElement) {
-        containerRef.current.removeChild(renderer.domElement)
+      if (renderer.domElement && renderer.domElement.parentElement) {
+        renderer.domElement.parentElement.removeChild(renderer.domElement)
       }
       renderer.dispose()
     }

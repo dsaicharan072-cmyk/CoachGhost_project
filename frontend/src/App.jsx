@@ -23,7 +23,7 @@ export default function App() {
 
   return (
     <div style={{ ...styles.page, position: 'relative', overflowX: 'hidden' }} className="animate-fade-in">
-      <TacticalCanvas sport={selectedSport} />
+      <TacticalCanvas key={selectedSport} sport={selectedSport} />
       
       {/* Header */}
       <header style={styles.header}>
@@ -31,7 +31,7 @@ export default function App() {
           <div style={styles.logo}>
             <div style={styles.logoImgContainer}>
               <img 
-                src="/ghost_avatar.png" 
+                src={`${import.meta.env.BASE_URL}ghost_avatar.png`} 
                 alt="CoachGhost Logo" 
                 style={styles.logoImg} 
               />
@@ -113,7 +113,7 @@ export default function App() {
                   </div>
                 </div>
                 <div style={styles.heroRight}>
-                  <img src="/scouting_hero.png" alt="Tactical HUD preview" style={styles.heroImg} />
+                  <img src={`${import.meta.env.BASE_URL}scouting_hero.png`} alt="Tactical HUD preview" style={styles.heroImg} />
                   <div style={styles.heroImgOverlay} />
                 </div>
               </div>
@@ -179,13 +179,13 @@ const styles = {
   page: { minHeight: '100vh', background: 'var(--bg)' },
   header: { 
     borderBottom: '1px solid var(--border)', 
-    background: 'rgba(7, 11, 19, 0.85)', 
+    background: 'rgba(7, 11, 19, 0.90)', 
     backdropFilter: 'blur(16px)',
     position: 'sticky',
     top: 0,
     zIndex: 100,
     width: '100%',
-    minHeight: 70,
+    minHeight: 72,
     display: 'flex',
     alignItems: 'center',
   },
@@ -193,8 +193,8 @@ const styles = {
     width: '100%', 
     maxWidth: 1280, 
     margin: '0 auto', 
-    padding: '12px 24px', 
-    minHeight: 70, 
+    padding: '12px 28px', 
+    minHeight: 72, 
     display: 'flex', 
     alignItems: 'center', 
     justifyContent: 'space-between',
@@ -202,11 +202,59 @@ const styles = {
     gap: 16,
   },
   logo: { display: 'flex', alignItems: 'center', gap: 14, flexShrink: 0 },
-  logoImgContainer: { position: 'relative', width: 40, height: 40, flexShrink: 0 },
-  logoImg: { width: '100%', height: '100%', borderRadius: '50%', border: '1.5px solid var(--accent-mint)', objectFit: 'cover', zIndex: 2, position: 'relative' },
-  logoGlow: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, background: 'var(--accent-mint)', filter: 'blur(8px)', borderRadius: '50%', opacity: 0.6, animation: 'breathe 2.5s infinite ease-in-out' },
-  logoText: { fontSize: 20, fontWeight: 700, color: 'var(--text)', letterSpacing: '-0.01em', marginLeft: 2, whiteSpace: 'nowrap' },
-  logoBadge: { fontSize: 9, fontWeight: 700, background: 'rgba(0, 255, 135, 0.08)', color: 'var(--accent-mint)', padding: '3px 8px', borderRadius: 4, border: '1px solid rgba(0, 255, 135, 0.2)', letterSpacing: '0.08em', marginLeft: 4, whiteSpace: 'nowrap' },
+  logoImgContainer: { 
+    position: 'relative', 
+    width: 44, 
+    height: 44, 
+    flexShrink: 0,
+    borderRadius: '50%',
+    padding: 2,
+    background: 'linear-gradient(135deg, rgba(0, 255, 135, 0.4), rgba(0, 242, 254, 0.2))',
+  },
+  logoImg: { 
+    width: '100%', 
+    height: '100%', 
+    borderRadius: '50%', 
+    border: '1.5px solid var(--accent-mint)', 
+    objectFit: 'cover', 
+    zIndex: 2, 
+    position: 'relative',
+    display: 'block',
+  },
+  logoGlow: { 
+    position: 'absolute', 
+    top: -2, 
+    left: -2, 
+    right: -2, 
+    bottom: -2, 
+    background: 'var(--accent-mint)', 
+    filter: 'blur(8px)', 
+    borderRadius: '50%', 
+    opacity: 0.5, 
+    animation: 'breathe 2.5s infinite ease-in-out',
+    pointerEvents: 'none',
+  },
+  logoText: { 
+    fontSize: 21, 
+    fontWeight: 700, 
+    color: 'var(--text)', 
+    letterSpacing: '-0.02em', 
+    marginLeft: 2, 
+    whiteSpace: 'nowrap',
+    fontFamily: "'Space Grotesk', sans-serif",
+  },
+  logoBadge: { 
+    fontSize: 9, 
+    fontWeight: 700, 
+    background: 'rgba(0, 255, 135, 0.1)', 
+    color: 'var(--accent-mint)', 
+    padding: '4px 8px', 
+    borderRadius: 6, 
+    border: '1px solid rgba(0, 255, 135, 0.25)', 
+    letterSpacing: '0.08em', 
+    marginLeft: 6, 
+    whiteSpace: 'nowrap',
+  },
   headerRight: { display: 'flex', alignItems: 'center', gap: 12, flexShrink: 0 },
   poweredBy: { display: 'flex', alignItems: 'center', fontSize: 11, color: 'var(--text-muted)', background: 'rgba(255,255,255,0.02)', padding: '5px 12px', borderRadius: 100, border: '1px solid var(--border)' },
   main: { maxWidth: 1280, margin: '0 auto', padding: '40px 24px' },
